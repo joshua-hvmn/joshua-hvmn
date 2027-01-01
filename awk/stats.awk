@@ -1,0 +1,46 @@
+# The stats: code by language, each bar split by project in the graph's colors.
+
+$1 == "repo" { repos++; if ($3 == "project") projects = $2 + 1 }
+$1 == "code" { bytes[$3, $2] = $4; total[$3] += $4; all += $4 }
+
+END {
+    left = 118; right = 588; top = 58; pitch = 26; thick = 12; limit = 8
+
+    # Largest first
+    for (l in total) {
+        at = ++languages
+        while (at > 1 && (total[order[at - 1]] < total[l] || \
+            (total[order[at - 1]] == total[l] && order[at - 1] > l))) { order[at] = order[at - 1]; at-- }
+        order[at] = l
+    }
+    if (languages > limit) languages = limit
+
+    open_svg(top + (languages - 1) * pitch + 20, "My code by language")
+    text(10, 30, "b", "start", "code by language, in each project's color (gray: other repos)")
+
+    for (i = 1; i <= languages; i++) {
+        l = order[i]; y = top + (i - 1) * pitch; px = left
+        text(10, y, "a", "start", l)
+        printf "<g class=\"across\" style=\"animation-delay:%.2fs\">", 0.4 + i * 0.08
+        gray = 0
+        for (n = 0; n < repos; n++) {
+            if (n >= projects) gray += bytes[l, n]
+            else px = segment(px, y, bytes[l, n], color[n + 1])
+        }
+        px = segment(px, y, gray, other)
+        print "</g>"
+        share = 100 * total[l] / all
+        text(px + 6, y - 1, "b", "start", sprintf((share < 9.95 ? "%.1f%%" : "%.0f%%"), share))
+    }
+    print "</svg>"
+}
+
+# Draws one part of a bar, and returns where the next one starts. The largest language fills the width.
+function segment(px, y, size, fill,    w, gap) {
+    if (!size) return px
+    w = size / total[order[1]] * (right - left)
+    gap = w > 3.5 ? 2 : 0
+    printf "<rect x=\"%.1f\" y=\"%d\" width=\"%.1f\" height=\"%d\" rx=\"1.5\" fill=\"%s\"/>", \
+        px, y - thick + 1, w - gap, thick, fill
+    return px + w
+}
