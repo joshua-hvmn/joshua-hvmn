@@ -9,6 +9,13 @@ function days(date,    p, y, m, era, yoe, doy) {
     doy = int((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + p[3] - 1
     return era * 146097 + yoe * 365 + int(yoe / 4) - int(yoe / 100) + doy - 719468
 }
+function written(d,    era, doe, yoe, doy, mp, m) {          # and back, as Dec 29, 2026
+    d += 719468; era = int(d / 146097); doe = d - era * 146097
+    yoe = int((doe - int(doe / 1460) + int(doe / 36524) - int(doe / 146096)) / 365)
+    doy = doe - (365 * yoe + int(yoe / 4) - int(yoe / 100))
+    mp = int((5 * doy + 2) / 153); m = mp < 10 ? mp + 3 : mp - 9
+    return months[m] " " doy - int((153 * mp + 2) / 5) + 1 ", " yoe + era * 400 + (m <= 2)
+}
 function x(d) { return left + (d - start) / (end - start) * (right - left) }
 function bar(d) { return int((d - start) / size) }
 function delay(px) { return sprintf("animation-delay:%.2fs", 0.2 + 1.6 * px / right) }
@@ -21,12 +28,12 @@ BEGIN {
 
 $1 == "event" { events++; when[events] = $2; label[events] = $3 }
 $1 == "repo" && $3 == "project" { count = $2 + 1; name[$2] = $4; first[$2] = 1e9 }
-$1 == "commit" && $2 in name && !seen[$2, $3]++ {
-    d = days($3); active++; who[active] = $2; on[active] = d
+$1 == "commit" && $2 in name {
+    d = days($3); commits++; who[commits] = $2; on[commits] = d
     if (d < first[$2]) first[$2] = d
     if (d > last[$2]) last[$2] = d
 }
-$1 == "release" && $2 in name { releases++; whose[releases] = $2; out[releases] = days($3); latest[$2] = $4 }
+$1 == "release" && $2 in name { releases++; whose[releases] = $2; out[releases] = days($3); tag[releases] = $4; latest[$2] = $4 }
 
 # Is anything in this row between these two points?
 function taken(row, from, to,    i) {
@@ -45,8 +52,15 @@ END {
     for (size = 7; (right - left) * size / (end - start) < 7; size *= 2);
     wide = (right - left) * size / (end - start) - 2
     if (wide > 8) wide = 8
-    for (i = 1; i <= active; i++) worked[who[i], bar(on[i])]++
-    for (i = 1; i <= releases; i++) released[whose[i], bar(out[i])] = 1
+    for (i = 1; i <= commits; i++) {
+        n = who[i]; b = bar(on[i])
+        made[n, b]++; made[n]++
+        if (!seen[n, on[i]]++) { worked[n, b]++; worked[n]++ }
+    }
+    for (i = 1; i <= releases; i++) {
+        n = whose[i]; b = bar(out[i])
+        released[n, b] = released[n, b] ((n, b) in released ? " " : "") tag[i]; released[n]++
+    }
 
     # Label the events from the newest back. One that would run into another goes a row up, with a
     # line down to its dot.
@@ -138,5 +152,31 @@ END {
     printf "<circle cx=\"%d\" cy=\"%d\" r=\"4\"/></g>\n", left + 310, ly - 4
     text(left + 26, ly, "b", "start", "days a week with commits, out of 7")
     text(left + 321, ly, "b", "start", "releases")
+
+    # What each part says when the pointer is on it
+    for (n = 0; n < count; n++) {
+        for (b = 0; b <= bar(end); b++) {
+            if (!((n, b) in worked) && !((n, b) in released)) continue
+            say(name[n] ", " (size == 7 ? "week of " : size / 7 " weeks from ") written(start + b * size))
+            if ((n, b) in worked) say(many(made[n, b], "commit") " on " many(worked[n, b], "day"))
+            tags = split(released[n, b], list, " ")
+            for (i = 1; i <= tags; i += 4) {
+                row = i == 1 ? "released " : ""
+                for (k = i; k < i + 4 && k <= tags; k++) row = row list[k] (k < tags ? ", " : "")
+                say(row)
+            }
+            px = x(start + b * size); to = clamp(x(start + (b + 1) * size), left, right)
+            tooltip(px, y[n] - 9 - tall, to - px, tall + 17)
+        }
+        say(name[n])
+        say(many(made[n], "commit") " on " many(worked[n], "day"))
+        say(written(first[n]) " to " written(last[n]))
+        say(n in released ? many(released[n], "release") ", latest " latest[n] : "no releases yet")
+        tooltip(right + 8, y[n] - 18, width - right - 10, 38)
+    }
+    for (e = 1; e <= events; e++) {
+        say(label[e]); say(written(days(when[e])))
+        tooltip(dot[e] - 9, trunk - 9, 18, 18)
+    }
     print "</svg>"
 }
