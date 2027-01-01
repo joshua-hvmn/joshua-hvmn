@@ -3,10 +3,12 @@
 BEGIN {
     if (theme == "dark") {
         surface = "#0d1117"; ink = "#f0f6fc"; muted = "#9198a1"; grid = "#21262d"; other = "#59636e"
-        split("#338ced #e76624 #00a888 #d28e05 #e24d8b #0aac23 #9887ef #eb6263", color, " ")
+        split("#338ced #e76624 #00a888 #d28e05 #e24d8b #0aac23 #9887ef #eb6263 " \
+            "#0eb0d0 #9a5505 #a522d2 #87af16", color, " ")
     } else {
         surface = "#ffffff"; ink = "#1f2328"; muted = "#59636e"; grid = "#e4e8ec"; other = "#a8b0b9"
-        split("#257de0 #f47230 #00b894 #f2a600 #ee7fac #008a17 #6a4ce2 #ec4647", color, " ")
+        split("#257de0 #f47230 #00b894 #f2a600 #ee7fac #008a17 #6a4ce2 #ec4647 " \
+            "#1696ad #7c410a #ce34d2 #989912", color, " ")
     }
     width = 640
 }
