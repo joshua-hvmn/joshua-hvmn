@@ -35,7 +35,7 @@ while read -r kind value label || [[ -n $kind ]]; do
     esac
 done <"$here/profile.conf"
 [[ -n $owner ]] || fail "profile.conf: no owner"
-((${#projects[@]} >= 1 && ${#projects[@]} <= 8)) || fail "profile.conf: needs 1 to 8 projects"
+((${#projects[@]} >= 1 && ${#projects[@]} <= 12)) || fail "profile.conf: needs 1 to 12 projects"
 
 # What the awk programs read, one record per line (n is the repository's number):
 #   event|date|label    repo|n|project or other|name    commit|n|date
@@ -68,9 +68,10 @@ count_history() { # count_history n repository
         awk -F'|' -v n="$1" '$2 ~ /^v?[0-9]+\.[0-9]+\.[0-9]+$/ { print "release|" n "|" $0 }'
 }
 
-# Bytes of each language on the default branch.
+# Bytes of each language on the default branch. languages.conf says what counts.
 count_code() { # count_code n repository
-    git -C "$2" ls-tree -r -l HEAD | awk -v n="$1" -f "$here/awk/languages.awk"
+    git -C "$2" ls-tree -r -l HEAD |
+        awk -v n="$1" -v repository="$2" -f "$here/awk/languages.awk" "$here/languages.conf" -
 }
 
 draw() { # draw graph|stats dark|light < records

@@ -9,7 +9,7 @@ I build command-line tools for Linux, and the release pipelines that ship them. 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-light.svg" width="760" alt="My code by language, with each bar split by project. Most of it is Shell, then Lua and TypeScript.">
+  <img src="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-light.svg" width="760" alt="My code by language, with each bar split by project. Most of it is Shell.">
 </picture>
 
 Counted from my git history every week by [a shell script in this repo](draw.sh). No API, no stats service.
@@ -36,7 +36,7 @@ Counted from my git history every week by [a shell script in this repo](draw.sh)
 
 ## Verifying my releases
 
-Releases of git-workflow, wg-vpn, gh-release-key, and bt-reaper are signed, and GitHub attest their build provenance. Each repository signs with its own subkey of one primary key:
+Releases of git-workflow, wg-vpn, gh-release-key, and bt-reaper are signed, and GitHub attests their build provenance. Each repository signs with its own subkey of one primary key:
 
 ```
 4474 376D A30B 98D6 FC34  D217 348C C5A7 E89C C1CD
