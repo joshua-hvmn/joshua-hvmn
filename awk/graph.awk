@@ -158,7 +158,7 @@ END {
         for (b = 0; b <= bar(end); b++) {
             if (!((n, b) in worked) && !((n, b) in released)) continue
             say(name[n] ", " (size == 7 ? "week of " : size / 7 " weeks from ") written(start + b * size))
-            if ((n, b) in worked) say(many(made[n, b], "commit") " on " many(worked[n, b], "day"))
+            if ((n, b) in worked) say(many(made[n, b], "commit") (worked[n, b] == 1 ? " in 1 day" : " over " worked[n, b] " days")) 
             tags = split(released[n, b], list, " ")
             for (i = 1; i <= tags; i += 4) {
                 row = i == 1 ? "released " : ""
@@ -169,7 +169,7 @@ END {
             tooltip(px, y[n] - 9 - tall, to - px, tall + 17)
         }
         say(name[n])
-        say(many(made[n], "commit") " on " many(worked[n], "day"))
+        say(many(made[n], "commit") " over " many(worked[n], "active day"))
         say(written(first[n]) " to " written(last[n]))
         say(n in released ? many(released[n], "release") ", latest " latest[n] : "no releases yet")
         tooltip(right + 8, y[n] - 18, width - right - 10, 38)

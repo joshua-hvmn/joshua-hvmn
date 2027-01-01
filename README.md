@@ -2,17 +2,21 @@
 
 I build command-line tools for Linux, and the release pipelines that ship them. Self-taught. Mostly Bash and POSIX sh so far, but some experience with web-dev languages, tinkering in Lua and Rust, and now learning Go.
 
-<a href="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/graph-dark.svg#page"><picture>
+<a href="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/graph-dark.svg#page">
+<picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/graph-dark.svg">
 <img src="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/graph-light.svg" width="600" alt="My projects as a git graph: each one branches off main at its first commit, with how many days a week I committed to it and its releases, from SIA in December 2025 to gh-release-key in November 2026. On main: a Responsive Web Design cert in December 2024 and a Neovim patch merged in December 2026.">
-</picture></a>
+</picture>
+</a>
 
-<a href="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-dark.svg#page"><picture>
+<a href="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-dark.svg#page">
+<picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-dark.svg">
 <img src="https://raw.githubusercontent.com/joshua-hvmn/joshua-hvmn/output/stats-light.svg" width="600" alt="My code by language, with each bar split by project. Most of it is Shell.">
-</picture></a>
+</picture>
+</a>
 
-Counted from my git history every week by [a shell script in this repo](draw.sh). No API, no stats service. Open either one to hover over it for details.
+Counted from my git history every week by [a shell script in this repo](draw.sh). No API, no stats service. Click either for an interactive version.
 
 ## Projects
 
